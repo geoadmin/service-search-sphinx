@@ -55,7 +55,7 @@ source src_ch_bafu_auen_ausserhalb_bundesinventar_alpin : def_searchable_feature
         from schutzge.alpinauen
 }
 
-source src_ch_bafu_fauna_kompartimente_luchs : def_searchable_features
+source src_ch_bafu_kompartimente_luchs : def_searchable_features
 {
     sql_db = bafu_${DBSTAGING}
     sql_query = \
@@ -73,7 +73,7 @@ source src_ch_bafu_fauna_kompartimente_luchs : def_searchable_features
         from fauna.kompartimente_luchs
 }
 
-source src_ch_bafu_fauna_kompartimente_wolf : def_searchable_features
+source src_ch_bafu_kompartimente_wolf : def_searchable_features
 {
     sql_db = bafu_${DBSTAGING}
     sql_query = \
@@ -1773,16 +1773,16 @@ index ch_bafu_grundwasserkoerper : ch_bafu_hydrologie_wassertemperaturmessstatio
     path = /var/lib/sphinxsearch/data/index/ch_bafu_grundwasserkoerper
 }
 
-index ch_bafu_fauna_kompartimente_luchs : ch_bafu_hydrologie_wassertemperaturmessstationen
+index ch_bafu_kompartimente_luchs : ch_bafu_hydrologie_wassertemperaturmessstationen
 {
-    source = src_ch_bafu_fauna_kompartimente_luchs
-    path = /var/lib/sphinxsearch/data/index/ch_bafu_fauna_kompartimente_luchs
+    source = src_ch_bafu_kompartimente_luchs
+    path = /var/lib/sphinxsearch/data/index/ch_bafu_kompartimente_luchs
 }
 
-index ch_bafu_fauna_kompartimente_wolf : ch_bafu_hydrologie_wassertemperaturmessstationen
+index ch_bafu_kompartimente_wolf : ch_bafu_hydrologie_wassertemperaturmessstationen
 {
-    source = src_ch_bafu_fauna_kompartimente_wolf
-    path = /var/lib/sphinxsearch/data/index/ch_bafu_fauna_kompartimente_wolf
+    source = src_ch_bafu_kompartimente_wolf
+    path = /var/lib/sphinxsearch/data/index/ch_bafu_kompartimente_wolf
 }
 
 index ch_bafu_fauna_wildtierkorridor_national : ch_bafu_hydrologie_wassertemperaturmessstationen
