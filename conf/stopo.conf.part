@@ -235,42 +235,6 @@ source src_ch_swisstopo_geologie_rohstoffe_kohlen_bitumen_erdgas : def_searchabl
         from geol.rohstoffe_kohlenbitumenerdgas
 }
 
-source src_ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau : def_searchable_features
-{
-    sql_db = stopo_${DBSTAGING}
-    sql_query = \
-        SELECT obid::bigint as id \
-            , obname as label \
-            , 'feature' as origin \
-            , remove_accents(concat_ws(' ', obname, tckind, ltkinds, emkinds, stkind)) as detail \
-            , 'ch.swisstopo.geologie-rohstoffe-naturwerksteine_abbau' as layer \
-            , quadindex(the_geom) as geom_quadindex \
-            , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
-            , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
-            , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
-            , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
-            , obid::text as feature_id \
-        from geol.rohstoffe_naturwerksteineabbau
-}
-
-source src_ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau : def_searchable_features
-{
-    sql_db = stopo_${DBSTAGING}
-    sql_query = \
-        SELECT obid::bigint as id \
-            , obname as label \
-            , 'feature' as origin \
-            , remove_accents(concat_ws(' ', obname, tckind, ltkinds, emkinds)) as detail \
-            , 'ch.swisstopo.geologie-rohstoffe-gebrochene_gesteine_abbau' as layer \
-            , quadindex(the_geom) as geom_quadindex \
-            , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
-            , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
-            , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
-            , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
-            , obid::text as feature_id \
-        from geol.rohstoffe_gebrochenegesteineabbau
-}
-
 source src_ch_swisstopo_geologie_rohstoffe_gips_abbau_verarbeitung : def_searchable_features
 {
     sql_db = stopo_${DBSTAGING}
@@ -359,6 +323,78 @@ source src_ch_swisstopo_geologie_rohstoffe_ziegel_abbau : def_searchable_feature
             , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
             , bgdi_id::text as feature_id \
         from geol.rohstoffe_ziegel_abbau
+}
+
+source src_ch_swisstopo_geologie_rohstoffe_vererzungen : def_searchable_features
+{
+   sql_db = stopo_${DBSTAGING}
+   sql_query = \
+        SELECT obid::bigint as id \
+          , obname as label \
+          , 'feature' as origin \
+          , remove_accents(obname) as detail \
+          , 'ch.swisstopo.geologie-rohstoffe-vererzungen' as layer \
+          , quadindex(the_geom) as geom_quadindex \
+          , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
+          , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
+          , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
+          , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
+          , obid::text as feature_id \
+      from geol.rohstoffe_vererzungen
+}
+
+source src_ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung : def_searchable_features
+{
+    sql_db = stopo_${DBSTAGING}
+    sql_query = \
+        SELECT bgdi_id::bigint as id \
+            , obname as label \
+            , 'feature' as origin \
+            , remove_accents(concat_ws(' ', obname)) as detail \
+            , 'ch.swisstopo.geologie-rohstoffe-kies_abbau_verarbeitung' as layer \
+            , quadindex(the_geom) as geom_quadindex \
+            , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
+            , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
+            , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
+            , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
+            , bgdi_id::text as feature_id \
+        from geol.rohstoffe_kiesabbauverarbeitung
+}
+
+source src_ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau : def_searchable_features
+{
+    sql_db = stopo_${DBSTAGING}
+    sql_query = \
+        SELECT bgdi_id::bigint as id \
+            , obname as label \
+            , 'feature' as origin \
+            , remove_accents(concat_ws(' ', obname)) as detail \
+            , 'ch.swisstopo.geologie-rohstoffe-gebrochene_gesteine_abbau' as layer \
+            , quadindex(the_geom) as geom_quadindex \
+            , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
+            , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
+            , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
+            , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
+            , bgdi_id::text as feature_id \
+        from geol.rohstoffe_gebrochenegesteineabbau_pnt
+}
+
+source src_ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau : def_searchable_features
+{
+    sql_db = stopo_${DBSTAGING}
+    sql_query = \
+        SELECT bgdi_id::bigint as id \
+            , obname as label \
+            , 'feature' as origin \
+            , remove_accents(concat_ws(' ', obname)) as detail \
+            , 'ch.swisstopo.geologie-rohstoffe-naturwerksteine_abbau' as layer \
+            , quadindex(the_geom) as geom_quadindex \
+            , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
+            , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
+            , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
+            , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
+            , bgdi_id::text as feature_id \
+        from geol.rohstoffe_naturwerksteineabbau_pnt
 }
 
 source src_ch_swisstopo_verschiebungsvektoren_tsp1 : def_searchable_features
@@ -509,25 +545,6 @@ source src_ch_swisstopo_geologie_geothermische_potenzialstudien_reg : def_search
             , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
             , bgdi_id::text as feature_id \
         from geol.geothermische_potenzialstudien
-}
-
-
-source src_ch_swisstopo_geologie_rohstoffe_vererzungen : def_searchable_features
-{
-   sql_db = stopo_${DBSTAGING}
-   sql_query = \
-        SELECT obid::bigint as id \
-          , obname as label \
-          , 'feature' as origin \
-          , remove_accents(obname) as detail \
-          , 'ch.swisstopo.geologie-rohstoffe-vererzungen' as layer \
-          , quadindex(the_geom) as geom_quadindex \
-          , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
-          , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
-          , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
-          , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
-          , obid::text as feature_id \
-      from geol.rohstoffe_vererzungen
 }
 
 source src_ch_swisstopo_geologie_geotechnik_ziegeleien_1907 : def_searchable_features
@@ -933,24 +950,6 @@ source src_ch_swisstopo_hoheitsgrenzpunkte_landesvermessung : def_searchable_fea
       from hoheitsgrenze.hoheitsgrenzpunkte_landesvermessung
 }
 
-source src_ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung : def_searchable_features
-{
-    sql_db = stopo_${DBSTAGING}
-    sql_query = \
-        SELECT bgdi_id::bigint as id \
-            , obname as label \
-            , 'feature' as origin \
-            , remove_accents(concat_ws(' ', obname)) as detail \
-            , 'ch.swisstopo.geologie-rohstoffe-kies_abbau_verarbeitung' as layer \
-            , quadindex(the_geom) as geom_quadindex \
-            , st_y(st_transform(st_centroid(the_geom),4326)) as lat \
-            , st_x(st_transform(st_centroid(the_geom),4326)) as lon \
-            , box2d(st_transform(the_geom, 21781)) as geom_st_box2d \
-            , box2d(st_transform(the_geom, 2056)) as geom_st_box2d_lv95 \
-            , bgdi_id::text as feature_id \
-        from geol.rohstoffe_kiesabbauverarbeitung
-}
-
 source src_ch_swisstopo_amtliches_strassenverzeichnis_issues : def_searchable_features
 {
    sql_db = stopo_${DBSTAGING}
@@ -1162,18 +1161,6 @@ index ch_swisstopo_geologie_rohstoffe_kohlen_bitumen_erdgas : ch_swisstopo_versc
     path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_kohlen_bitumen_erdgas
 }
 
-index ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau : ch_swisstopo_verschiebungsvektoren_tsp1
-{
-    source = src_ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau
-    path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau
-}
-
-index ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau : ch_swisstopo_verschiebungsvektoren_tsp1
-{
-    source = src_ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau
-    path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau
-}
-
 index ch_swisstopo_geologie_rohstoffe_gips_abbau_verarbeitung : ch_swisstopo_verschiebungsvektoren_tsp1
 {
     source = src_ch_swisstopo_geologie_rohstoffe_gips_abbau_verarbeitung
@@ -1202,6 +1189,24 @@ index ch_swisstopo_geologie_rohstoffe_ziegel_abbau : ch_swisstopo_verschiebungsv
 {
     source = src_ch_swisstopo_geologie_rohstoffe_ziegel_abbau
     path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_ziegel_abbau
+}
+
+index ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung : ch_swisstopo_verschiebungsvektoren_tsp1
+{
+    source = src_ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung
+    path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung
+}
+
+index ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau : ch_swisstopo_verschiebungsvektoren_tsp1
+{
+    source = src_ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau
+    path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_gebrochene_gesteine_abbau
+}
+
+index ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau : ch_swisstopo_verschiebungsvektoren_tsp1
+{
+    source = src_ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau
+    path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_naturwerksteine_abbau
 }
 
 index ch_swisstopo_geologie_gravimetrischer_atlas_messpunkte : ch_swisstopo_verschiebungsvektoren_tsp1
@@ -1353,12 +1358,6 @@ index ch_swisstopo_hoheitsgrenzpunkte_landesvermessung : ch_swisstopo_verschiebu
 {
     source = src_ch_swisstopo_hoheitsgrenzpunkte_landesvermessung
     path = /var/lib/sphinxsearch/data/index/ch_swisstopo_hoheitsgrenzpunkte_landesvermessung
-}
-
-index ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung : ch_swisstopo_verschiebungsvektoren_tsp1
-{
-    source = src_ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung
-    path = /var/lib/sphinxsearch/data/index/ch_swisstopo_geologie_rohstoffe_kies_abbau_verarbeitung
 }
 
 index ch_swisstopo_amtliches_strassenverzeichnis_issues : ch_swisstopo_verschiebungsvektoren_tsp1
